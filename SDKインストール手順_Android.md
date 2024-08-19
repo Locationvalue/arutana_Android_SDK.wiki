@@ -18,7 +18,7 @@ Android 8.0 以降(API Level 26)
 allprojects {
     repositories {
         // 以下を追加
-        maven { url 'https://MavenリポジトリのURL' }
+　　　　　　　　　　　　　　　　maven { url 'https://Locationvalue.github.io/arutana-Android-SDK/repository' }
     }
 }
 ```
