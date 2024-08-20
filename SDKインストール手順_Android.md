@@ -4,7 +4,7 @@
 
 # 対応バージョン
 
-Android 8.0 以降(API Level 26)
+- Android 8.0 以降(API Level 26)
 
 # 導入の流れ
 
