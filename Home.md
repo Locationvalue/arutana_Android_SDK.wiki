@@ -9,4 +9,4 @@
 - [Listenerについて](Listenerについて_Android)
 - [Proguardの設定について](Proguardの設定について_Android)
 - [リファレンスマニュアル](リファレンスマニュアル_Android)
-- [審査完了前の動作確認について](審査完了前の動作確認について_Android)
+- [本番配信前の動作確認について](本番配信前の動作確認について_Android)
