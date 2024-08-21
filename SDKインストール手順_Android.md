@@ -36,7 +36,7 @@ dependencies {
 
 #### ダウンロード
 
-[こちらからダウンロードしてください](arutana-x.x.x.aar)。
+[こちらからダウンロードしてください](https://github.com/Locationvalue/arutana_Android_SDK/raw/main/repository/io/dearone/arutana/Arutana/0.0.1/Arutana-0.0.1.aar)。
 
 #### プロジェクトに SDK を追加
 
