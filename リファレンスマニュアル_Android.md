@@ -148,65 +148,12 @@ public void setAdFrameSize(AdFrameSize adFrameSize)
 
 広告枠サイズ
 
-AdFrameSize の定数(SP/TABLET/LARGE/RECT)のいずれかを指定頂けます。<br>
+AdFrameSize の定数(SP)のいずれかを指定頂けます。<br>
 管理画面で設定した広告枠の設定に合わせてご選択ください。
 
 ```
 arutana.setAdFrameSize(AdFrameSize.SP);
 ```
-
-FREE を指定することで上記以外のサイズにすることも可能です。
-その場合はサイズ指定(横幅,縦幅)が必要となります。
-
-```
-arutana.setAdFrameSize(AdFrameSize.FREE.setSize(57, 57));
-```
-
-個数指定アイコンの場合のサイズは下記の通りです。
-
-テキストあり：横幅 80 × 個数 ／ 縦幅 80
-テキストなし：横幅 57 × 個数 ／ 縦幅 57
-
-#### setAdScale(double scale)
-
-```
-public void setAdScale(double scale)
-```
-
-広告の表示倍率を指定します。
-
-#### Parameters
-
-- scale
-
-表示倍率
-
-adFrameSize とセットでご使用ください。
-adFrameSize は表示領域、adScale は広告自体のサイズの指定となります。
-
-例：横 320× 縦 50 の広告を 2.0 倍に拡大
-
-```
-arutana.setAdFrameSize(AdFrameSize.FREE.setSize(640, 100));
-arutana.setAdScale(2.0);
-```
-
-#### setReloadWithVisibilityChanged(boolean reloadWithVisibilityChanged)
-
-```
-public void setReloadWithVisibilityChanged(boolean reloadWithVisibilityChanged)
-```
-
-アプリ画面が切り替わるタイミングで stop()と start()を自動で行うかどうかを指定します。
-
-#### Parameters
-
-- reloadWithVisibilityChanged
-
-自動:true 手動:false
-
-これを false にした場合は適切なタイミング（通常は onResume/onPause）での`start()`/`pause()`の呼び出しが必須となります。
-また、Arutana インスタンス生成時も`start()`の呼び出しが必要になります。
 
 #### start()
 
@@ -240,9 +187,6 @@ public void resumeRefreshTimer()
 ```
 
 広告のローテーションを再開します。
-
-<br>
-<br>
 
 # ArutanaListener
 
@@ -353,42 +297,6 @@ Listener を設定します。
 
 ArutanaInterstitialListener
 
-#### setSpan(int span)
-
-```
-public void setSpan(int span)
-```
-
-広告のリロード間隔を設定します。
-
-#### Parameters
-
-- span
-
-表示回数
-
-たとえば`span`に"2"を指定した場合、3 回に 1 回広告のロードが行われます。
-
-#### setSpan(int span, boolean isPercentage)
-
-```
-public void setSpan(int span, boolean isPercentage)
-```
-
-広告のリロード間隔を設定します。
-
-#### Parameters
-
-- span
-
-表示確率
-
-- isPercentage
-
-パーセンテージで`span`を指定する場合は true
-
-たとえば span : "50"、isPercentage : "YES"を指定した場合、50%の確率で広告のロードが行われます。
-
 #### setEnableTestMode(boolean enableTestMode)
 
 ```
@@ -452,11 +360,7 @@ abstract public void onCloseInterstitial()
 
 広告サイズ
 
-- SP (320×50)
-- TABLET (728×90)
-- LARGE (320×100)
-- RECT (300×250)
-- FREE
+- SP (320×100)
 
 ### Methods
 
@@ -482,28 +386,6 @@ public int getHeight()
 #### Return
 
 高さ
-
-#### setSize(int width, int height)
-
-```
-public AdFrameSize setSize(int width, int height)
-```
-
-広告サイズを設定します。FREE の場合のみ有効です。
-
-#### Parameters
-
-- width
-
-幅
-
-- height
-
-高さ
-
-#### Return
-
-AdFrameSize
 
 # ARTNErrorCode
 
