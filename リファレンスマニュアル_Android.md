@@ -341,6 +341,20 @@ public void dismiss()
 
 広告表示をキャンセルします。
 
+#### setOffsetY(int y)
+
+```
+public boolean setPositionY(int y)
+```
+
+広告表示位置を設定します。
+
+#### Parameters
+
+- y
+
+広告表示位置
+
 # ArutanaInterstitialListener
 
 ArutanaListener<br>
