@@ -344,7 +344,7 @@ public void dismiss()
 #### setOffsetY(int y)
 
 ```
-public boolean setPositionY(int y)
+public boolean setOffsetY(int y)
 ```
 
 広告表示位置を設定します。
