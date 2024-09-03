@@ -1,6 +1,6 @@
 #　References
 
-- [Ref_Android_Arutana](Arutana)
+- [Arutana](Ref_Android_Arutana)
 
 FrameLayout<br>
 └ Arutana
