@@ -1,10 +1,10 @@
 # References
 
-- [Arutana](Ref_Android_Arutana)
-- [ArutanaErrorCode](Ref_Android_ArutanaErrorCode)
+FrameLayout
+└ [Arutana](Ref_Android_Arutana)
+[ArutanaErrorCode](Ref_Android_ArutanaErrorCode)
 
-FrameLayout<br>
-└ Arutana
+
 
 ### Constructors
 
