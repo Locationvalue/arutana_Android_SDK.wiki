@@ -38,7 +38,7 @@
 
 - libs.browser: 広告をクリックした際にアプリ内ブラウザを起動するために利用
 
-build.gradle:
+**build.gradle**:
 ```
 dependencies {
     implementation libs.browser // 広告クリック時の動作に必要
