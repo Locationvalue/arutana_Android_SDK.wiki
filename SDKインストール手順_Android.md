@@ -8,35 +8,7 @@
 
 # 導入の流れ
 
-## 1. プロジェクトに SDK を追加する
-
-### Gradle を使用する場合
-
-プロジェクトレベルの build.gradle ファイルを開き、allprojects.repositories 配下に以下のステートメントを追加します。
-
-```
-allprojects {
-    repositories {
-        // 以下を追加
-　　　　　　　　　　　　　　　　maven { url 'https://Locationvalue.github.io/arutana-Android-SDK/repository' }
-    }
-}
-```
-
-アプリレベルの build.gradle ファイルを開き、dependencies 配下に以下のステートメントを追加します。
-
-```
-dependencies {
-    // 以下を追加
-    implementation 'io.dearone.arutana:arutana:+'
-}
-```
-
-### 手動でインストールする場合
-
-#### ダウンロード
-
-[こちらからダウンロードしてください](https://github.com/Locationvalue/arutana_Android_SDK/raw/main/repository/io/dearone/arutana/Arutana/0.0.1/Arutana-0.0.1.aar)。
+- SDKのバイナリファイルは、弊社担当者よりお渡しします。
 
 #### プロジェクトに SDK を追加
 
@@ -59,3 +31,16 @@ dependencies {
 </application>
 ```
 
+# 3. 依存するライブラリを追加する
+
+依存するライブラリを追加します。
+必要なライブラリは以下のとおりです。
+
+- libs.browser: 広告をクリックした際にアプリ内ブラウザを起動するために利用
+
+build.gradle:
+```
+dependencies {
+    implementation libs.browser // 広告クリック時の動作に必要
+}
+```
