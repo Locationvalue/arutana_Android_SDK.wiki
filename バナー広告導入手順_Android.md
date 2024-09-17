@@ -16,7 +16,7 @@
 ```
 <FrameLayout
   android:layout_width="320dp"
-  android:layout_height="50dp"
+  android:layout_height="100dp"
   android:layout_alignParentBottom="true"
   android:layout_centerHorizontal="true"
   android:id="@+id/ad_container">
@@ -48,10 +48,8 @@ public class MainActivity extends AppCompatActivity implements ArutanaListener {
         this.arutana.setLocationId("広告枠ID");
         this.arutana.setUserId("ユーザーID");
         this.arutana.setAdFrameSize(Arutana.AdFrameSize.SP);
-        this.arutana.setAdBackGroundColor(Color.BLUE);
         this.arutana.setEnableTestMode(true);
         this.arutana.setAdListener(this);
-
         this.binding.adContainer.addView(this.arutana);
     }
 
