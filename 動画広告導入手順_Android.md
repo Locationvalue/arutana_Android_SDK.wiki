@@ -13,87 +13,94 @@
 ### Java
 
 ```
-import io.dearone.arutana.ArutanaConsts;
-import io.dearone.arutana.interstitial.ArutanaInterstitial;
-import io.dearone.arutana.interstitial.ArutanaInterstitialListener;
+package io.dearone.arutana.sample.video;
 
-public class MainActivity extends AppCompatActivity {
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.content.Intent;
 
-    private ArutanaInterstitial arutanaInterstitial = null;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import io.dearone.arutana.ArutanaErrorCode;
+import io.dearone.arutana.video.ArutanaMovieAd;
+import io.dearone.arutana.sample.video.databinding.ActivityMainBinding;
+import io.dearone.arutana.video.ArutanaMovieListener;
+
+public class MainActivity extends AppCompatActivity implements ArutanaMovieListener {
+    private ActivityMainBinding binding;
+    private ArutanaMovieAd movieAd;
+
+    private static final String LOGTAG = "MainActivity";
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        arutanaInterstitial = new ArutanaInterstitial(this);
+        this.binding = ActivityMainBinding.inflate(getLayoutInflater());
+        View view = this.binding.getRoot();
+        this.setContentView(view);
 
-        // 管理画面から払い出された広告枠ID
-        arutanaInterstitial.setLocationId("48549");
-
-        // ユーザーID（MC）
-        arutanaInterstitial.setUserId("userid1234")
-
-        // Listenerの設定
-        arutanaInterstitial.setAdListener(new AdListener());
-
-        findViewById(R.id.btn_preload).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 広告リクエスト
-                arutanaInterstitial.preload();
-            }
-        });
-
-        findViewById(R.id.btn_show).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 広告表示
-                arutanaInterstitial.show();
-            }
-        });
+        this.movieAd = new ArutanaMovieAd(this);
+        this.movieAd.setLocationId("6"); // 管理画面から払い出された広告枠ID
+        this.movieAd.setUserId("1"); // ユーザーID
+        this.movieAd.setEnableTestMode(true); // テストモードを有効化
+        this.movieAd.setAdListener(this); // リスナーを設定
+        this.movieAd.preload(); // 動画広告の読み込みを開始
     }
 
     @Override
     protected void onStop() {
-        // 広告非表示
-        arutanaInterstitial.dismiss();
+        this.movieAd.dismiss(); // アクティビティの停止時は広告を削除します。
         super.onStop();
     }
 
-    class AdListener extends ArutanaInterstitialListener {
-        private static final String TAG = "ArutanaListener";
+    @Override
+    public void arutanaMovieNonad() {
+        Log.d(MainActivity.LOGTAG, "表示する広告がない場合に呼ばれます。");
+    }
 
-        @Override
-        public void onReceiveAd() {
-            Log.d(TAG, "Received an ad.");
-        }
+    @Override
+    public void arutanaMovieReceiveAd() {
+        Log.d(MainActivity.LOGTAG, "表示する広告の準備が完了した場合に呼ばれます。");
+        this.movieAd.show(); // 広告を表示します。
+    }
 
-        @Override
-        public void onFailedToReceiveAd(ArutanaConsts.ArutanaErrorCode code) {
-            Log.d(TAG, "Failed to receive an ad.");
-            // ネットワーク不通/エラー多発/広告レスポンスなし 以外はリトライしてください
-            switch (code) {
-                case EXCEED_LIMIT:      // エラー多発
-                case NEED_CONNECTION:   // ネットワーク不通
-                case NO_AD:             // 広告レスポンスなし
-                    break;
-                default:
-                    if (arutanaInterstitial != null) {
-                        arutanaInterstitial.preload();
-                    }
-                    break;
-            }
-        }
+    @Override
+    public void arutanaMovieShowAd() {
+        Log.d(MainActivity.LOGTAG, "動画広告の表示が開始した際に呼ばれます。");
+    }
 
-        @Override
-        public void onClickAd() {
-            Log.d(TAG, "Did click ad.");
-        }
+    @Override
+    public void arutanaMovieDidTapAd() {
+        Log.d(MainActivity.LOGTAG, "動画広告がタップされ遷移先URLに遷移した際に呼ばれます。");
+    }
 
-        @Override
-        public void onCloseInterstitial() {
-            Log.d(TAG, "Did close interstitial ads.");
+    @Override
+    public void arutanaMovieClose() {
+        Log.d(MainActivity.LOGTAG, "動画広告が閉じられた場合に呼ばれます。");
+    }
+
+    @Override
+    public void arutanaMovieStartFull() {
+        Log.d(MainActivity.LOGTAG, "動画広告の全画面表示が開始した際に呼ばれます。");
+    }
+
+    @Override
+    public void arutanaMovieEndFull() {
+        Log.d(MainActivity.LOGTAG, "動画広告の全画面表示が終了した際に呼ばれます。");
+    }
+
+    @Override
+    public void arutanaMovieFailedToReceiveAd(ArutanaErrorCode arutanaErrorCode) {
+        Log.d(MainActivity.LOGTAG, "表示する広告の取得ができなかった場合に呼ばれます。");
+        switch (arutanaErrorCode) {
+            case EXCEED_LIMIT:      // エラー多発
+            case NEED_CONNECTION:   // ネットワーク不通
+            case NO_AD:             // 広告レスポンスなし
+            default:
+                break;
         }
     }
 }
