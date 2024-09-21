@@ -42,5 +42,6 @@
 ```
 dependencies {
     implementation libs.browser // 広告クリック時の動作に必要
+    implementation libs.androidx.lifecycle.process // SDKの制御に必要
 }
 ```
