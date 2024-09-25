@@ -13,6 +13,17 @@
 ## Java
 
 ```
+package io.dearone.arutana.sample.interstitial;
+
+import android.graphics.Color;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import io.dearone.arutana.ArutanaErrorCode;
 import io.dearone.arutana.interstitial.ArutanaInterstitial;
 import io.dearone.arutana.interstitial.ArutanaInterstitialListener;
 import io.dearone.arutana.sample.interstitial.databinding.ActivityMainBinding;
@@ -32,48 +43,59 @@ public class MainActivity extends AppCompatActivity implements ArutanaInterstiti
         this.setContentView(view);
 
         this.arutanaInterstitial = new ArutanaInterstitial(this);
-        this.arutanaInterstitial.setLocationId("広告枠ID"); // 管理画面から払い出された広告枠ID
-        this.arutanaInterstitial.setUserId("ユーザーID"); // ユーザーID
+        this.arutanaInterstitial.setLocationId("4"); // 管理画面から払い出された広告枠ID
+        this.arutanaInterstitial.setUserId("xxxx"); // ユーザーがログイン中の場合、会員ID
         this.arutanaInterstitial.setEnableTestMode(true); // テストモードを有効化
-        arutanaInterstitial.preload(); // 広告を事前に読み込みます。
+        this.arutanaInterstitial.setAdListener(this);
+        this.arutanaInterstitial.preload(); // 広告表示準備を開始
+
+        this.binding.btnPreload.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                arutanaInterstitial.preload();
+            }
+        });
+
+
     }
 
     @Override
-    protected void onStop() {
-        this.arutanaInterstitial.dismiss(); // アクティビティの停止時は広告を削除します。
-        super.onStop();
-    }
+    protected void onPause() {
+        super.onPause();
 
-    // SDKからのコールバックを受け取るため、ArutanaInterstitialListenerを実装します。
-
-    @Override
-    public void onCloseInterstitial() {
-        Log.d(MainActivity.LOGTAG, "モーダル広告が閉じられた際に呼ばれます");
-    }
-
-    @Override
-    public void onReceiveAd() {
-        Log.d(MainActivity.LOGTAG, "表示する広告の準備が完了した場合に呼ばれます。");
-        arutanaInterstitial.showAsync(); // 広告を表示します。
-    }
-
-    @Override
-    public void onFailedToReceiveAd(ArutanaErrorCode arutanaErrorCode) {
-        Log.d(MainActivity.LOGTAG, "表示する広告の取得ができなかった場合に呼ばれます。");
-        switch (arutanaErrorCode) {
-            case EXCEED_LIMIT:      // エラー多発
-            case NEED_CONNECTION:   // ネットワーク不通
-            case NO_AD:             // 広告レスポンスなし
-            default:
-                break;
+        // ActivityがPauseされた場合、広告を初期化
+        if (this.arutanaInterstitial != null) {
+            this.arutanaInterstitial.dismiss();
         }
     }
 
+    // ArutanaInterstitialListener
     @Override
-    public void onClickAd() {
-        Log.d(MainActivity.LOGTAG, "広告がクリックされた場合に呼ばれます");
+    public void arutanaInterstitialReceiveAd(ArutanaInterstitial arutanaInterstitial) {
+        Log.d(MainActivity.LOGTAG, "Received an ad.");
+        // 広告の表示準備に成功した場合、広告を表示する
+        this.arutanaInterstitial.show();
+    }
+
+    @Override
+    public void arutanaInterstitialShowAd(ArutanaInterstitial arutanaInterstitial) {
+        Log.d(MainActivity.LOGTAG, "Show ad.");
+    }
+
+    @Override
+    public void arutanaInterstitialDidTapAd(ArutanaInterstitial arutanaInterstitial) {
+        Log.d(MainActivity.LOGTAG, "Did click ad.");
+    }
+
+    @Override
+    public void arutanaInterstitialClose(ArutanaInterstitial arutanaInterstitial) {
+        Log.d(MainActivity.LOGTAG, "Did close interstitial ads.");
+    }
+
+    @Override
+    public void arutanaInterstitialFailedToReceiveAd(ArutanaInterstitial arutanaInterstitial, ArutanaErrorCode arutanaErrorCode) {
+        Log.d(MainActivity.LOGTAG, "Failed to receive an ad.");
     }
 }
-
 ```
 
