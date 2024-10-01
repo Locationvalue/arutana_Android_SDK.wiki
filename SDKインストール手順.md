@@ -8,7 +8,7 @@
 
 # 導入の流れ
 
-- SDKのバイナリファイルは、弊社担当者よりお渡しします。
+- SDKのバイナリファイルを[ダウンロード](https://github.com/Locationvalue/arutana_Android_SDK/raw/refs/heads/main/libs/arutana-0.0.14.aar)ください。
 
 #### プロジェクトに SDK を追加
 
