@@ -18,7 +18,7 @@
 
 ### 1. SDKのバイナリファイルをダウンロード
 
-[こちらのリンク](https://github.com/Locationvalue/arutana_Android_SDK/raw/refs/heads/main/libs/arutana-0.0.14.aar)からSDKのバイナリファイル（`arutana-x.x.x.aar`）をダウンロードしてください。
+[こちらのリンク](https://github.com/Locationvalue/arutana_Android_SDK/raw/refs/heads/main/libs/arutana-0.0.21.aar)からSDKのバイナリファイル（`arutana-x.x.x.aar`）をダウンロードしてください。
 
 ### 2. プロジェクトにSDKを追加
 
